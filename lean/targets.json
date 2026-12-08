@@ -24,6 +24,30 @@
           "value": "该上界若成立，将在模数的次幂因子精度下匹配 Pascadi 的下界。两项分别反映退化回返和均匀分布所预示的数量级。第 2.5 节的素数模等宽应用中，乘积等于单位矩阵的计数受此射影计数控制，并进入克洛斯特曼和双线性型的十阶矩估计。"
         }
       },
+      "review": {
+        "boundary_cases": "Modulus one, all composite moduli, scalar centers beyond ±I, equal real widths and integer endpoints are included.",
+        "correspondence": {
+          "conclusion": "The ten-letter count is at most C(B,ε)c^ε(H₂^4 + (H₁H₂)^5/c³).",
+          "correspondence": "The five manuscript clauses are matched to the frozen definitions and controlling quantifiers. The bilingual publication states the same ordered product, count and bound.",
+          "definitions": "Ordered alternating products of T^x S in SL₂(Z/cZ) are projected to the quotient by the full group center. The count filters the closed box of literal integer tuples.",
+          "hypotheses": "All positive natural moduli, both residue units, positive real ε, and 1 ≤ H₁ ≤ H₂ ≤ Bc for each fixed B ≥ 1.",
+          "reviewer": "site-review-HY1lBfac2tmkwz7Z0FME2FWkj6UjsEW_SOvZfv-Cjis",
+          "scope": "The all-positive-even-q entry implies this specialization. The median interval is highlighted in the source and is included in the full statement. The §2.5 prime equal-width count is a restricted application.",
+          "source_statement": "Alexandru Pascadi, Non-abelian amplification and bilinear forms with Kloosterman sums, arXiv:2511.08445v2, §6 Conjecture 6.1, (6.1) and (6.2) at q = 10, and the median-range remark Thmremarkx16.p2.1."
+        },
+        "dependencies": "The frozen Target.lean was independently elaborated with --trust=0 and warnings as errors using Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and the matching dependencies in the frozen manifest.",
+        "domains": "Positive natural moduli, both units of ZMod c, real widths and constants, and ordered integer tuples of length ten.",
+        "evidence": {
+          "audit_sha256": "6d2cb0d84afadad1eb0347f30137ca08d7a6666fd86f4484cb15d4ddec255b59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "910dae08739fae3ef52460e46d29d0df0e279ade3e73d42ce2ee4b0adb8533ab"
+        },
+        "nonvacuity": "With H₁ = H₂ = 1 the all-zero tuple lies in the box and has central product S^10 = -I.",
+        "preparer": "site-publication-ac3f2dbd73591a793b4273291a41c5854d21884a",
+        "reviewer": "site-review-HY1lBfac2tmkwz7Z0FME2FWkj6UjsEW_SOvZfv-Cjis",
+        "source_sha256": "17ef9d1f522659d834cf1c684869d3ceba04bf58c69bfc038ee5551dfcc68998",
+        "target_digest": "423d41ee1b09b5bbd68570ccdb68fbcd9e0bce51668b9016a81f54f790e97d84"
+      },
       "source": {
         "authors": [
           "Alexandru Pascadi"
@@ -34,7 +58,7 @@
         "revision": "ac3f2dbd73591a793b4273291a41c5854d21884a",
         "sha256": "17ef9d1f522659d834cf1c684869d3ceba04bf58c69bfc038ee5551dfcc68998"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "423d41ee1b09b5bbd68570ccdb68fbcd9e0bce51668b9016a81f54f790e97d84"
     }
   }
