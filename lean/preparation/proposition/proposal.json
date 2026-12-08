@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(c\\ge 1\\) be an integer and \\(R=\\mathbb Z/c\\mathbb Z\\).",
+      "id": "modulus-and-units",
+      "lean_fragment": "∀ (c : ℕ), 0 < c → ∀ (a₁ a₂ : (ZMod c)ˣ) (H₁ H₂ : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(T^{a_1h_1}S)(T^{a_2h_2}S)\\cdots(T^{a_1h_9}S)(T^{a_2h_{10}}S)=I",
+      "id": "ordered-alternating-product",
+      "lean_fragment": "(List.ofFn fun i : Fin 10 =>\n    let a : ZMod c := if i.val % 2 = 0 then a₁ else a₂\n    pascadiTenReturnStep (a * (h i : ZMod c))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(|h_{2i-1}|\\le H_1\\) and \\(|h_{2i}|\\le H_2\\) for \\(1\\le i\\le 5\\)",
+      "id": "closed-integer-box",
+      "lean_fragment": "let box := Fintype.piFinset fun i : Fin 10 =>\n    let H := if i.val % 2 = 0 then H₁ else H₂\n    Finset.Icc (-⌊H⌋ : ℤ) ⌊H⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here \\(\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))\\).",
+      "id": "full-projective-center",
+      "lean_fragment": "let project := QuotientGroup.mk' (Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) (ZMod c)))\n  exact (box.filter fun h => project (pascadiTenReturnWord a₁ a₂ h) = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\le C_{B,\\varepsilon}c^\\varepsilon\n\\left(H_2^4+\\frac{(H_1H_2)^5}{c^3}\\right)?",
+      "id": "uniform-ten-letter-upper-bound",
+      "lean_fragment": "∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (c : ℕ), 0 < c → ∀ (a₁ a₂ : (ZMod c)ˣ) (H₁ H₂ : ℝ),\n        1 ≤ H₁ → H₁ ≤ H₂ → H₂ ≤ B * (c : ℝ) →\n        (pascadiTenReturnCount a₁ a₂ H₁ H₂ : ℝ) ≤\n          C * (c : ℝ) ^ ε * (H₂ ^ 4 + (H₁ * H₂) ^ 5 / (c : ℝ) ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac3f2dbd73591a793b4273291a41c5854d21884a",
+  "reading": {
+    "en": {
+      "contribution": "This registration states the ten-letter upper bound for all positive moduli, both units and the full comparison range of widths in Conjecture 6.1.",
+      "credit": "Alexandru Pascadi first stated the conjecture and identified q = 10 in arXiv:2511.08445v1 (11 November 2025), §6, Conjecture 6.2 and its remark. In v2 (21 June 2026) the conjecture is numbered 6.1.",
+      "motivation": "Pascadi highlights the ten-letter case in the median range as part of the search for power savings in bilinear forms with Kloosterman sums.",
+      "statement": "Let \\(c\\ge 1\\) be an integer and \\(R=\\mathbb Z/c\\mathbb Z\\). For \\(x\\in R\\), write\n\\[\nT^x=\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix},\n\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n\\]\nGiven units \\(a_1,a_2\\in R^\\times\\) and real numbers \\(1\\le H_1\\le H_2\\), let \\(N_{10}(c;a_1,a_2;H_1,H_2)\\) count the ordered integer tuples \\((h_1,\\ldots,h_{10})\\) satisfying \\(|h_{2i-1}|\\le H_1\\) and \\(|h_{2i}|\\le H_2\\) for \\(1\\le i\\le 5\\), and\n\\[\n(T^{a_1h_1}S)(T^{a_2h_2}S)\\cdots(T^{a_1h_9}S)(T^{a_2h_{10}}S)=I\n\\quad\\text{in } \\mathrm{PSL}_2(R).\n\\]\nHere \\(\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))\\). In \\(\\mathrm{SL}_2(R)\\) the product may equal any scalar matrix \\(\\gamma I\\) with \\(\\gamma^2=1\\) in \\(R\\).\n\nIs it true that for every \\(B\\ge 1\\) and \\(\\varepsilon>0\\) there is a \\(C_{B,\\varepsilon}>0\\) such that for every \\(c,a_1,a_2,H_1,H_2\\) as above with \\(H_2\\le Bc\\),\n\\[\nN_{10}(c;a_1,a_2;H_1,H_2)\n\\le C_{B,\\varepsilon}c^\\varepsilon\n\\left(H_2^4+\\frac{(H_1H_2)^5}{c^3}\\right)?\n\\]\n\nPascadi highlights \\(\\sqrt c\\le H_1\\le H_2\\le c\\) as the median range for this case of Conjecture 6.1.",
+      "title": "Pascadi’s Conjecture 6.1 for ten-letter return words"
+    },
+    "zh": {
+      "contribution": "本题登记猜想 6.1 的十项上界，保留全部正模数、两个任意单位和原猜想的完整半宽范围。",
+      "credit": "Alexandru Pascadi 于 2025 年 11 月 11 日在 arXiv:2511.08445v1 第 6 节猜想 6.2 及后续评注中提出该猜想并点名十项情形。2026 年 6 月 21 日发布的 v2 编号为猜想 6.1。",
+      "motivation": "Pascadi 在研究克洛斯特曼和双线性型的幂次节省时，特别指出十项回返词计数的中间范围。",
+      "statement": "设 \\(c\\ge 1\\) 为整数，记 \\(R=\\mathbb Z/c\\mathbb Z\\)。对 \\(x\\in R\\)，定义\n\\[\nT^x=\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix},\n\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n\\]\n给定两个单位 \\(a_1,a_2\\in R^\\times\\) 和实数 \\(1\\le H_1\\le H_2\\)，以 \\(N_{10}(c;a_1,a_2;H_1,H_2)\\) 表示满足下列条件的有序整数十元组 \\((h_1,\\ldots,h_{10})\\) 的个数。对每个 \\(1\\le i\\le 5\\)，有 \\(|h_{2i-1}|\\le H_1\\) 和 \\(|h_{2i}|\\le H_2\\)，并且\n\\[\n(T^{a_1h_1}S)(T^{a_2h_2}S)\\cdots(T^{a_1h_9}S)(T^{a_2h_{10}}S)=I\n\\quad\\text{于 } \\mathrm{PSL}_2(R).\n\\]\n其中 \\(\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))\\)。在 \\(\\mathrm{SL}_2(R)\\) 中，乘积可以等于任意满足 \\(\\gamma^2=1\\) 的标量矩阵 \\(\\gamma I\\)。\n\n是否对每个 \\(B\\ge 1\\) 和 \\(\\varepsilon>0\\)，都存在 \\(C_{B,\\varepsilon}>0\\)，使得上述任意 \\(c,a_1,a_2,H_1,H_2\\) 在 \\(H_2\\le Bc\\) 时满足\n\\[\nN_{10}(c;a_1,a_2;H_1,H_2)\n\\le C_{B,\\varepsilon}c^\\varepsilon\n\\left(H_2^4+\\frac{(H_1H_2)^5}{c^3}\\right)?\n\\]\n\nPascadi 在讨论猜想 6.1 的十项情形时，特别指出了中间范围 \\(\\sqrt c\\le H_1\\le H_2\\le c\\)。",
+      "title": "Pascadi 猜想 6.1 的十项回返词计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045141-CA3F-PascadiConjecture61TenReturnWords",
+  "review_scope": {
+    "boundary_cases": "Modulus one, all composite moduli, scalar centers beyond ±I, equal real widths and integer endpoints are included.",
+    "correspondence": {
+      "conclusion": "The ten-letter count is at most C(B,ε)c^ε(H₂^4 + (H₁H₂)^5/c³).",
+      "correspondence": "The five manuscript clauses are matched to the frozen definitions and controlling quantifiers. The bilingual publication states the same ordered product, count and bound.",
+      "definitions": "Ordered alternating products of T^x S in SL₂(Z/cZ) are projected to the quotient by the full group center. The count filters the closed box of literal integer tuples.",
+      "hypotheses": "All positive natural moduli, both residue units, positive real ε, and 1 ≤ H₁ ≤ H₂ ≤ Bc for each fixed B ≥ 1.",
+      "reviewer": "site-review-HY1lBfac2tmkwz7Z0FME2FWkj6UjsEW_SOvZfv-Cjis",
+      "scope": "The all-positive-even-q entry implies this specialization. The median interval is highlighted in the source and is included in the full statement. The §2.5 prime equal-width count is a restricted application.",
+      "source_statement": "Alexandru Pascadi, Non-abelian amplification and bilinear forms with Kloosterman sums, arXiv:2511.08445v2, §6 Conjecture 6.1, (6.1) and (6.2) at q = 10, and the median-range remark Thmremarkx16.p2.1."
+    },
+    "dependencies": "The frozen Target.lean was independently elaborated with --trust=0 and warnings as errors using Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and the matching dependencies in the frozen manifest.",
+    "domains": "Positive natural moduli, both units of ZMod c, real widths and constants, and ordered integer tuples of length ten.",
+    "nonvacuity": "With H₁ = H₂ = 1 the all-zero tuple lies in the box and has central product S^10 = -I.",
+    "preparer": "site-publication-ac3f2dbd73591a793b4273291a41c5854d21884a",
+    "reviewer": "site-review-HY1lBfac2tmkwz7Z0FME2FWkj6UjsEW_SOvZfv-Cjis",
+    "source_sha256": "17ef9d1f522659d834cf1c684869d3ceba04bf58c69bfc038ee5551dfcc68998",
+    "target_digest": "423d41ee1b09b5bbd68570ccdb68fbcd9e0bce51668b9016a81f54f790e97d84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandru Pascadi"
+    ],
+    "locator": "arXiv:2511.08445v2, §6, median-range remark after Conjecture 6.1, equations (6.1)–(6.2) with q=10. First posed as the q=10 case of v1, Conjecture 6.2.",
+    "path": "README.md",
+    "prior_credit": "Pascadi’s Appendix A, Lemma A.3 proves the corresponding lower bound, including q=10. Lemma A.1 proves the q=2 and q=4 upper bounds, and Proposition 6.2 gives a partial q=6 upper bound. The cited TrureTuring dossier and declarations concern six-letter returns.",
+    "revision": "ac3f2dbd73591a793b4273291a41c5854d21884a",
+    "sha256": "17ef9d1f522659d834cf1c684869d3ceba04bf58c69bfc038ee5551dfcc68998"
+  },
+  "source_digest": "17ef9d1f522659d834cf1c684869d3ceba04bf58c69bfc038ee5551dfcc68998",
+  "sources": {
+    "README.md": {
+      "sha256": "17ef9d1f522659d834cf1c684869d3ceba04bf58c69bfc038ee5551dfcc68998"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\n/-- The matrix `T^x S` from Pascadi's equations (3.18) and (6.1). -/\ndef pascadiTenReturnStep {c : ℕ} (x : ZMod c) :\n    Matrix.SpecialLinearGroup (Fin 2) (ZMod c) :=\n  ⟨!![x, -1; 1, 0], by simp [Matrix.det_fin_two]⟩\n\n/-- Multiply the ten letters in order, using the first unit in positions 1, 3, 5, 7, 9. -/\ndef pascadiTenReturnWord {c : ℕ} (a₁ a₂ : (ZMod c)ˣ) (h : Fin 10 → ℤ) :\n    Matrix.SpecialLinearGroup (Fin 2) (ZMod c) :=\n  (List.ofFn fun i : Fin 10 =>\n    let a : ZMod c := if i.val % 2 = 0 then a₁ else a₂\n    pascadiTenReturnStep (a * (h i : ZMod c))).prod\n\n/-- Count the integer tuples in the closed box that return to the identity modulo\nthe full center of the special linear group. -/\nnoncomputable def pascadiTenReturnCount {c : ℕ} (a₁ a₂ : (ZMod c)ˣ)\n    (H₁ H₂ : ℝ) : ℕ := by\n  classical\n  let box := Fintype.piFinset fun i : Fin 10 =>\n    let H := if i.val % 2 = 0 then H₁ else H₂\n    Finset.Icc (-⌊H⌋ : ℤ) ⌊H⌋\n  let project := QuotientGroup.mk' (Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) (ZMod c)))\n  exact (box.filter fun h => project (pascadiTenReturnWord a₁ a₂ h) = 1).card\n\n/-- The ten-letter case of Conjecture 6.1, arXiv:2511.08445v2, equations (6.1)–(6.2).\nThe fixed comparison factor `B` expresses `H₂ ≪ c`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (c : ℕ), 0 < c → ∀ (a₁ a₂ : (ZMod c)ˣ) (H₁ H₂ : ℝ),\n        1 ≤ H₁ → H₁ ≤ H₂ → H₂ ≤ B * (c : ℝ) →\n        (pascadiTenReturnCount a₁ a₂ H₁ H₂ : ℝ) ≤\n          C * (c : ℝ) ^ ε * (H₂ ^ 4 + (H₁ * H₂) ^ 5 / (c : ℝ) ^ 3)\n",
+    "state": "preparing",
+    "target_digest": "423d41ee1b09b5bbd68570ccdb68fbcd9e0bce51668b9016a81f54f790e97d84"
+  },
+  "target_id": "proposition"
+}
