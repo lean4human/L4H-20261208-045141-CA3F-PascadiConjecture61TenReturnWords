@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045141-CA3F-PascadiConjecture61TenReturnWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(c\\ge 1\\) be an integer and \\(R=\\mathbb Z/c\\mathbb Z\\). For \\(x\\in R\\), write\n\\[\nT^x=\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix},\n\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n\\]\nGiven units \\(a_1,a_2\\in R^\\times\\) and real numbers \\(1\\le H_1\\le H_2\\), let \\(N_{10}(c;a_1,a_2;H_1,H_2)\\) count the ordered integer tuples \\((h_1,\\ldots,h_{10})\\) satisfying \\(|h_{2i-1}|\\le H_1\\) and \\(|h_{2i}|\\le H_2\\) for \\(1\\le i\\le 5\\), and\n\\[\n(T^{a_1h_1}S)(T^{a_2h_2}S)\\cdots(T^{a_1h_9}S)(T^{a_2h_{10}}S)=I\n\\quad\\text{in } \\mathrm{PSL}_2(R).\n\\]\nHere \\(\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))\\). In \\(\\mathrm{SL}_2(R)\\) the product may equal any scalar matrix \\(\\gamma I\\) with \\(\\gamma^2=1\\) in \\(R\\).\n\nIs it true that for every \\(B\\ge 1\\) and \\(\\varepsilon>0\\) there is a \\(C_{B,\\varepsilon}>0\\) such that for every \\(c,a_1,a_2,H_1,H_2\\) as above with \\(H_2\\le Bc\\),\n\\[\nN_{10}(c;a_1,a_2;H_1,H_2)\n\\le C_{B,\\varepsilon}c^\\varepsilon\n\\left(H_2^4+\\frac{(H_1H_2)^5}{c^3}\\right)?\n\\]\n\nPascadi highlights \\(\\sqrt c\\le H_1\\le H_2\\le c\\) as the median range for this case of Conjecture 6.1.",
+          "title": "Pascadi’s Conjecture 6.1 for ten-letter return words",
+          "value": "The upper bound would match Pascadi’s lower bound up to a subpower factor in c. The two terms reflect degenerate returns and the scale suggested by equidistribution. The equal-width prime-modulus identity count in §2.5 is bounded by this projective count and enters a tenth-moment estimate for bilinear forms with Kloosterman sums."
+        },
+        "zh": {
+          "statement": "设 \\(c\\ge 1\\) 为整数，记 \\(R=\\mathbb Z/c\\mathbb Z\\)。对 \\(x\\in R\\)，定义\n\\[\nT^x=\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix},\n\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.\n\\]\n给定两个单位 \\(a_1,a_2\\in R^\\times\\) 和实数 \\(1\\le H_1\\le H_2\\)，以 \\(N_{10}(c;a_1,a_2;H_1,H_2)\\) 表示满足下列条件的有序整数十元组 \\((h_1,\\ldots,h_{10})\\) 的个数。对每个 \\(1\\le i\\le 5\\)，有 \\(|h_{2i-1}|\\le H_1\\) 和 \\(|h_{2i}|\\le H_2\\)，并且\n\\[\n(T^{a_1h_1}S)(T^{a_2h_2}S)\\cdots(T^{a_1h_9}S)(T^{a_2h_{10}}S)=I\n\\quad\\text{于 } \\mathrm{PSL}_2(R).\n\\]\n其中 \\(\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))\\)。在 \\(\\mathrm{SL}_2(R)\\) 中，乘积可以等于任意满足 \\(\\gamma^2=1\\) 的标量矩阵 \\(\\gamma I\\)。\n\n是否对每个 \\(B\\ge 1\\) 和 \\(\\varepsilon>0\\)，都存在 \\(C_{B,\\varepsilon}>0\\)，使得上述任意 \\(c,a_1,a_2,H_1,H_2\\) 在 \\(H_2\\le Bc\\) 时满足\n\\[\nN_{10}(c;a_1,a_2;H_1,H_2)\n\\le C_{B,\\varepsilon}c^\\varepsilon\n\\left(H_2^4+\\frac{(H_1H_2)^5}{c^3}\\right)?\n\\]\n\nPascadi 在讨论猜想 6.1 的十项情形时，特别指出了中间范围 \\(\\sqrt c\\le H_1\\le H_2\\le c\\)。",
+          "title": "Pascadi 猜想 6.1 的十项回返词计数",
+          "value": "该上界若成立，将在模数的次幂因子精度下匹配 Pascadi 的下界。两项分别反映退化回返和均匀分布所预示的数量级。第 2.5 节的素数模等宽应用中，乘积等于单位矩阵的计数受此射影计数控制，并进入克洛斯特曼和双线性型的十阶矩估计。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandru Pascadi"
+        ],
+        "locator": "arXiv:2511.08445v2, §6, median-range remark after Conjecture 6.1, equations (6.1)–(6.2) with q=10. First posed as the q=10 case of v1, Conjecture 6.2.",
+        "path": "README.md",
+        "prior_credit": "Pascadi’s Appendix A, Lemma A.3 proves the corresponding lower bound, including q=10. Lemma A.1 proves the q=2 and q=4 upper bounds, and Proposition 6.2 gives a partial q=6 upper bound. The cited TrureTuring dossier and declarations concern six-letter returns.",
+        "revision": "ac3f2dbd73591a793b4273291a41c5854d21884a",
+        "sha256": "17ef9d1f522659d834cf1c684869d3ceba04bf58c69bfc038ee5551dfcc68998"
+      },
+      "state": "preparing",
+      "target_digest": "423d41ee1b09b5bbd68570ccdb68fbcd9e0bce51668b9016a81f54f790e97d84"
+    }
+  }
 }
